@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 randek do świąt</title>
+<style>
+  :root{
+    --bg:#1b1412; --card:#fbf5ea; --ink:#2b1f1a; --muted:#7a675c;
+    --red:#b3261e; --red2:#8e1c16; --green:#2f5d3a; --gold:#d9a441; --soft:#efe4d2;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    color:var(--card); background:var(--bg);
+    background-image:radial-gradient(circle at 20% 0%, #3a221c 0, transparent 55%),radial-gradient(circle at 90% 30%, #23302a 0, transparent 50%);
+    min-height:100vh; line-height:1.5;
+  }
+  .sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+  @media (prefers-reduced-motion:reduce){.snow{display:none}}
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:32px 18px 60px}
+  header{text-align:center;margin-bottom:22px}
+  .kicker{letter-spacing:.25em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+  h1{font-size:clamp(34px,7vw,58px);margin:6px 0 4px;font-weight:normal;line-height:1.1}
+  h1 em{color:var(--gold)}
+  .sub{color:#d8c9b8;max-width:560px;margin:0 auto;font-size:16px}
+  .names{display:flex;gap:8px;justify-content:center;align-items:center;margin:18px auto 0;flex-wrap:wrap;font-size:14px;color:#d8c9b8}
+  .names input{width:130px;padding:8px 12px;border-radius:99px;border:1px solid #5a463d;background:#2a1d19;color:var(--card);font:inherit;font-size:15px;text-align:center}
+  .progress{margin:18px auto 0;max-width:420px;font-size:14px;color:#d8c9b8}
+  .bar{height:10px;border-radius:99px;background:#3b2b25;overflow:hidden;margin-top:8px}
+  .bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .4s}
+  .countdown{margin-top:10px;font-size:13px;color:var(--gold)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:26px}
+  .door{position:relative;border:0;cursor:pointer;text-align:left;font:inherit;color:var(--ink);background:var(--card);border-radius:14px;padding:16px 16px 14px;min-height:150px;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .15s;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+  .door:hover{transform:translateY(-3px)}
+  .door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .door::before{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;background:var(--red);opacity:.1}
+  .num{font-size:40px;line-height:1;color:var(--red);font-style:italic}
+  .ico{position:absolute;right:14px;top:14px;font-size:26px}
+  .door h3{margin:0;font-size:18px;font-weight:normal;line-height:1.25}
+  .tag{font-size:12px;color:var(--muted);margin-top:auto}
+  .door.done{background:#e8efe6}
+  .door.done .num{color:var(--green)}
+  .door.done .ico::after{content:"✓";position:absolute;right:-6px;bottom:-6px;font-size:12px;background:var(--green);color:#fff;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-family:system-ui,sans-serif}
+  footer{text-align:center;margin-top:34px;font-size:13px;color:#a8988a}
+  .linkbtn{background:none;border:1px solid #5a463d;color:#d8c9b8;border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit}
+
+  /* widok randki */
+  .view{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;display:none;-webkit-overflow-scrolling:touch}
+  .view.open{display:block}
+  .vtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(27,20,18,.95);border-bottom:1px solid #3b2b25}
+  .vtop button{background:none;border:0;color:var(--gold);font-size:16px;cursor:pointer;padding:6px 4px}
+  .vtop span{color:#a8988a;font-size:13px}
+  .vbody{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+  .panel{background:var(--card);color:var(--ink);border-radius:18px;padding:20px 18px;border-top:8px solid var(--red)}
+  .panel h2{margin:0 0 6px;font-weight:normal;font-size:28px;line-height:1.15}
+  .vintro{margin:0 0 16px;color:#5b4a40}
+  .vdone{margin-top:18px}
+  .btn{font-family:system-ui,-apple-system,sans-serif;font-size:15px;border:0;border-radius:99px;padding:11px 18px;cursor:pointer;background:var(--soft);color:var(--ink)}
+  .btn.main{background:var(--red);color:#fff}
+  .btn.main:hover{background:var(--red2)}
+  .btn.green{background:var(--green);color:#fff}
+  .btn.wide{width:100%}
+  .btn:disabled{opacity:.45;cursor:default}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .row > .btn{flex:1}
+  .gap{height:12px}
+  .qcard{background:#f3ead9;border-radius:14px;padding:18px;text-align:center;margin-bottom:14px}
+  .qcard small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+  .big{font-size:22px;line-height:1.3;margin:6px 0}
+  .score{display:flex;justify-content:space-between;background:#2b1f1a;color:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:15px}
+  .score b{color:var(--gold)}
+  .score .on{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+  canvas{display:block;width:100%;border-radius:12px;touch-action:none;background:#fff;box-shadow:inset 0 0 0 1px #e2d6c3}
+  .swatches{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+  .sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #ccc;cursor:pointer}
+  .sw.sel{box-shadow:0 0 0 3px var(--ink)}
+  .secret{user-select:none;-webkit-user-select:none}
+  /* choinka */
+  .treebox{position:relative;width:100%;aspect-ratio:3/4;max-width:420px;margin:0 auto;background:linear-gradient(#1f2b44,#3b4a6b);border-radius:14px;overflow:hidden;cursor:crosshair;touch-action:manipulation}
+  .treebox svg{position:absolute;inset:0;width:100%;height:100%}
+  .orn{position:absolute;transform:translate(-50%,-50%);font-size:clamp(20px,6vw,28px);pointer-events:none;line-height:1}
+  .treebox.lit .orn{animation:tw 1.4s ease-in-out infinite alternate}
+  .treebox.lit .orn:nth-child(3n){animation-delay:.5s}
+  .treebox.lit .orn:nth-child(3n+1){animation-delay:.9s}
+  @keyframes tw{from{filter:brightness(.7)}to{filter:brightness(1.4) drop-shadow(0 0 6px #ffe9a0)}}
+  .pal{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+  .pal button{font-size:24px;width:46px;height:46px;border-radius:12px;border:2px solid transparent;background:var(--soft);cursor:pointer}
+  .pal button.sel{border-color:var(--red);background:#fff}
+  /* listy */
+  textarea,input.txt{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid #d9ccb8;background:#fff;color:var(--ink)}
+  textarea{min-height:150px;resize:vertical}
+  .letter{margin-bottom:18px}
+  .letter h4{margin:0 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+  .env{background:#f3ead9;border:2px dashed #d3c2a6;border-radius:14px;padding:22px;text-align:center}
+  .env .e{font-size:44px}
+  .readonly{white-space:pre-wrap;background:#fff;border-radius:12px;padding:14px;border:1px solid #e2d6c3}
+  /* świeca */
+  .candle{width:26px;height:60px;margin:0 auto 14px;background:linear-gradient(90deg,#f1e3c8,#fff8e8,#e7d4b0);border-radius:4px;position:relative}
+  .candle::before{content:"";position:absolute;left:50%;top:-30px;width:16px;height:28px;margin-left:-8px;background:radial-gradient(ellipse at 50% 70%,#fff6c0,#ffb02e 55%,rgba(255,100,0,0) 72%);border-radius:50% 50% 45% 45%;animation:flick .15s infinite alternate}
+  @keyframes flick{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.06,.95) rotate(2deg)}}
+  /* memory i kółko */
+  .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .mem button{aspect-ratio:1;border:0;border-radius:12px;font-size:clamp(24px,8vw,38px);cursor:pointer;background:var(--red);color:transparent;transition:transform .2s}
+  .mem button.up{background:#fff;color:inherit;box-shadow:inset 0 0 0 2px #e2d6c3}
+  .mem button.got{background:#e8efe6;color:inherit;opacity:.75}
+  .ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:0 auto}
+  .ttt button{aspect-ratio:1;border:0;border-radius:14px;background:#f3ead9;font-size:clamp(34px,11vw,52px);cursor:pointer}
+  .ttt button.win{background:#ffe7a8}
+  .msg{text-align:center;font-size:18px;margin:12px 0;min-height:27px}
+  /* plany */
+  .plans{list-style:none;padding:0;margin:12px 0 0}
+  .plans li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #e7dccb}
+  .plans li input{width:22px;height:22px;accent-color:var(--green)}
+  .plans li span{flex:1}
+  .plans li.ok span{text-decoration:line-through;color:var(--muted)}
+  .plans li button{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+  /* śnieżki */
+  .arena{display:grid;grid-template-columns:1fr 1fr;height:min(62vh,440px);border-radius:14px;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .arena .side{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:14px;cursor:pointer;font-size:15px}
+  .arena .l{background:#dbe7f3}
+  .arena .r{background:#f3dbdb}
+  .arena .side b{font-size:40px;font-family:Georgia,serif}
+  .arena .center{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;font-size:22px;width:90%}
+  .arena.go{animation:pulse .4s infinite alternate}
+  @keyframes pulse{to{filter:brightness(1.12)}}
+  /* fotobudka */
+  .booth{position:relative;width:100%;max-width:420px;aspect-ratio:3/4;margin:0 auto;border-radius:14px;overflow:hidden;background:#3a2a22}
+  .booth video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+  .booth canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:0;box-shadow:none;background:transparent;touch-action:auto}
+  .camoff{position:absolute;left:7%;top:5.2%;width:86%;height:77%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#fff;gap:8px;padding:10px;font-size:14px}
+  .camoff.hide{display:none}
+  .cd{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:110px;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.5);font-family:Georgia,serif;pointer-events:none;transform:translateY(-50%)}
+  .cd.pop{animation:pop .85s ease-out}
+  @keyframes pop{from{transform:translateY(-50%) scale(1.6);opacity:0}30%{opacity:1}to{transform:translateY(-50%) scale(1);opacity:.9}}
+  .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+  .flash.go{animation:flash .5s ease-out}
+  @keyframes flash{from{opacity:1}to{opacity:0}}
+  .pal button.lbl{width:auto;padding:0 14px;font-size:15px;font-family:system-ui,-apple-system,sans-serif;color:var(--ink)}
+  .filebtn{display:block;text-align:center;margin-top:8px}
+  .shots figure{margin:18px 0 0}
+  .shots img{width:100%;max-width:420px;display:block;margin:0 auto 8px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .hint{font-size:13px;color:var(--muted);text-align:center;margin:8px 0 0}
+  a.btn{text-decoration:none;text-align:center}
+  /* bingo */
+  .bingo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .bingo button{aspect-ratio:1;border:0;border-radius:10px;background:#f3ead9;color:var(--ink);font:inherit;font-size:clamp(10.5px,2.9vw,14px);line-height:1.2;padding:4px;cursor:pointer;hyphens:auto}
+  .bingo button.hit{background:var(--red);color:#fff;font-weight:600}
+  @media (max-width:520px){
+    .wrap{padding:22px 14px 40px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .door{min-height:132px;padding:13px 12px 11px}
+    .num{font-size:32px}
+    .ico{font-size:22px;right:10px;top:10px}
+    .door h3{font-size:15.5px}
+    .panel{padding:18px 14px}
+    .panel h2{font-size:24px}
+    .big{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="wrap">
+  <header>
+    <div class="kicker sans">Kalendarz adwentowy dla dwojga</div>
+    <h1>12 randek <em>do świąt</em></h1>
+    <p class="sub">Dwanaście randek, wszystko tu, w tej aplikacji: fotobudka, seans Kevina, gry, rysowanie i rozmowy. Wystarczy jeden telefon, Wy dwoje i wolny wieczór.</p>
+    <div class="names sans">
+      <input id="n1" maxlength="14" aria-label="Pierwsze imię" placeholder="Imię 1">
+      <span>❤</span>
+      <input id="n2" maxlength="14" aria-label="Drugie imię" placeholder="Imię 2">
+    </div>
+    <div class="progress sans">
+      <div id="ptext"></div>
+      <div class="bar"><b id="pbar"></b></div>
+      <div class="countdown" id="countdown"></div>
+    </div>
+  </header>
+  <main class="grid" id="grid"></main>
+  <footer class="sans"><button class="linkbtn" id="reset" type="button">Wyczyść odhaczenia</button></footer>
+</div>
+
+<div class="view" id="view" aria-hidden="true">
+  <div class="vtop sans"><button id="back" type="button">← Kalendarz</button><span id="vnum"></span></div>
+  <div class="vbody">
+    <div class="panel">
+      <h2 id="vtitle"></h2>
+      <p class="vintro" id="vintro"></p>
+      <div id="stage" class="sans"></div>
+    </div>
+    <div class="vdone"><button id="vtoggle" class="btn main wide" type="button"></button></div>
+  </div>
+</div>
+
+<script>
+/* ---------- stan ---------- */
+const KEY = "randki-do-swiat-v2";
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { S = {}; }
+S.done = S.done || []; S.names = S.names || ["", ""]; S.tree = S.tree || [];
+S.letters = S.letters || {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const N = i => (S.names[i] || "").trim() || ("Osoba " + (i+1));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const $ = (sel, root=document) => root.querySelector(sel);
+function scoreBar(sc, turn){
+  return `<div class="score"><span class="${turn===0?'on':''}">${esc(N(0))}: <b>${sc[0]}</b></span><span class="${turn===1?'on':''}">${esc(N(1))}: <b>${sc[1]}</b></span></div>`;
+}
+
+/* ---------- prosty canvas do rysowania ---------- */
+function drawPad(cv, opts){
+  const ctx = cv.getContext("2d");
+  const st = { color: opts.color || "#2b1f1a", size: opts.size || 6 };
+  let drawing = false, last = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x:(e.clientX-r.left)*cv.width/r.width, y:(e.clientY-r.top)*cv.height/r.height }; };
+  cv.addEventListener("pointerdown", e => { drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); dot(last); });
+  cv.addEventListener("pointermove", e => { if(!drawing) return; const p = pos(e); line(last,p); last = p; });
+  const stop = () => { drawing = false; if (opts.onEnd) opts.onEnd(); };
+  cv.addEventListener("pointerup", stop); cv.addEventListener("pointercancel", stop);
+  function dot(p){ ctx.fillStyle = st.color; ctx.beginPath(); ctx.arc(p.x,p.y,st.size/2,0,7); ctx.fill(); }
+  function line(a,b){ ctx.strokeStyle = st.color; ctx.lineWidth = st.size; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+  return { ctx, st };
+}
+function swatches(el, colors, pad){
+  el.innerHTML = colors.map((c,i)=>`<button type="button" class="sw${i===0?' sel':''}" style="background:${c}" data-c="${c}" aria-label="Kolor ${c}"></button>`).join("");
+  el.onclick = e => { const b = e.target.closest(".sw"); if(!b) return; el.querySelectorAll(".sw").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); pad.st.color = b.dataset.c; };
+}
+
+/* ---------- wspólne rysowanie: pierniczek, serca, emoji ---------- */
+const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+let seed = 1;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function rr(x,a,b,w,h,r){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); }
+function emo(x,e,px,py,size,rot){ x.save(); x.translate(px,py); x.rotate(rot||0); x.font = `${Math.round(size)}px ${EMOJI_FONT}`; x.textAlign="center"; x.textBaseline="middle"; x.fillText(e,0,0); x.restore(); }
+function ginger(x,px,py,s,ph){
+  // środek tułowia w (px,py); wysokość ok. 100*s
+  const sw = Math.sin(ph||0) * 0.5, c = "#b86b34";
+  x.save(); x.translate(px,py); x.scale(s,s);
+  x.fillStyle = c; x.strokeStyle = c; x.lineCap = "round"; x.lineWidth = 16;
+  x.beginPath(); x.moveTo(-10,18); x.lineTo(-14+sw*14,46); x.moveTo(10,18); x.lineTo(14-sw*14,46); x.stroke();
+  x.beginPath(); x.moveTo(-14,-8); x.lineTo(-36,-4+sw*10); x.moveTo(14,-8); x.lineTo(36,-4-sw*10); x.stroke();
+  x.beginPath(); x.ellipse(0,5,20,24,0,0,7); x.fill();
+  x.beginPath(); x.arc(0,-30,17,0,7); x.fill();
+  x.fillStyle = "#fff"; x.strokeStyle = "#fff"; x.lineWidth = 2.6;
+  x.beginPath(); x.arc(-6,-33,2.6,0,7); x.arc(6,-33,2.6,0,7); x.fill();
+  x.beginPath(); x.arc(0,-29,7,0.2*Math.PI,0.8*Math.PI); x.stroke();
+  x.beginPath(); x.moveTo(-31,-9+sw*9); x.lineTo(-27,-2+sw*9); x.moveTo(31,-9-sw*9); x.lineTo(27,-2-sw*9);
+  x.moveTo(-15+sw*12,38); x.lineTo(-9+sw*12,38); x.moveTo(9-sw*12,38); x.lineTo(15-sw*12,38); x.stroke();
+  x.fillStyle = "#e0322b"; x.beginPath(); x.arc(0,-3,3.6,0,7); x.fill();
+  x.fillStyle = "#2f9e4f"; x.beginPath(); x.arc(0,10,3.6,0,7); x.fill();
+  x.restore();
+}
+function heart(x,px,py,s,col){
+  x.fillStyle = col; x.beginPath(); x.moveTo(px,py+s*0.3);
+  x.bezierCurveTo(px,py,px-s*0.5,py,px-s*0.5,py+s*0.3); x.bezierCurveTo(px-s*0.5,py+s*0.6,px,py+s*0.8,px,py+s);
+  x.bezierCurveTo(px,py+s*0.8,px+s*0.5,py+s*0.6,px+s*0.5,py+s*0.3); x.bezierCurveTo(px+s*0.5,py,px,py,px,py+s*0.3); x.fill();
+}
+
+/* ---------- ramki fotobudki ---------- */
+const FR = {
+  pierniki: { label:"🍪 Pierniki", ink:"#fff7e6", em:["🍭","🧁","🍬","🍪","❤️","🍭"],
+    bg(x,W,H){ x.fillStyle="#9c5a2c"; x.fillRect(0,0,W,H); const cols=["#ffffff","#ff7aa8","#ffd34d","#7fd1ff","#8be38b"]; x.lineCap="round"; x.lineWidth=W*0.008;
+      for (let i=0;i<W*H/2400;i++){ x.strokeStyle=cols[i%5]; const px=rnd()*W, py=rnd()*H, a=rnd()*6.3, l=W*0.013; x.beginPath(); x.moveTo(px,py); x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l); x.stroke(); } },
+    edge(x,h,W){ x.save(); x.strokeStyle="#fff"; x.lineWidth=W*0.014; x.setLineDash([0.1,W*0.026]); x.lineCap="round"; rr(x,h.x-W*0.017,h.y-W*0.017,h.w+W*0.034,h.h+W*0.034,W*0.04); x.stroke(); x.restore(); },
+    band(x,W,cy,bh){ const s=bh/118; ginger(x,W*0.12,cy+bh*0.02,s,0.7); ginger(x,W*0.88,cy+bh*0.02,s,-0.7); } },
+  cukierki: { label:"🍭 Cukierki", ink:"#b3261e", em:["🍭","🍬","🍩","🍫","🧁","🍬"], capBg:"#fff",
+    bg(x,W,H){ x.fillStyle="#fff"; x.fillRect(0,0,W,H); x.fillStyle="#e23b4a"; const st=W*0.09;
+      for (let i=-H;i<W+H;i+=st){ x.beginPath(); x.moveTo(i,0); x.lineTo(i+st*0.45,0); x.lineTo(i+st*0.45-H,H); x.lineTo(i-H,H); x.closePath(); x.fill(); } },
+    edge(x,h,W){ x.save(); const d=W*0.011; x.strokeStyle="#fff"; x.lineWidth=W*0.024; rr(x,h.x-d,h.y-d,h.w+2*d,h.h+2*d,W*0.035); x.stroke(); x.strokeStyle="#ff8fb3"; x.lineWidth=W*0.007; x.setLineDash([W*0.02,W*0.012]); rr(x,h.x-d,h.y-d,h.w+2*d,h.h+2*d,W*0.035); x.stroke(); x.restore(); },
+    band(x,W,cy,bh){ emo(x,"🍭",W*0.11,cy,bh*0.6,-0.3); emo(x,"🍬",W*0.89,cy,bh*0.55,0.4); } },
+  snieg: { label:"❄️ Śnieg", ink:"#1f3b5c", em:["❄️","⭐","❄️","🎄","❄️","⭐"],
+    bg(x,W,H){ const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#9fcdf0"); g.addColorStop(1,"#eef7ff"); x.fillStyle=g; x.fillRect(0,0,W,H); x.fillStyle="#fff";
+      for (let i=0;i<W*H/2800;i++){ x.globalAlpha=.4+rnd()*.6; x.beginPath(); x.arc(rnd()*W,rnd()*H,1+rnd()*W*0.006,0,7); x.fill(); } x.globalAlpha=1; },
+    edge(x,h,W){ x.save(); const d=W*0.009; x.strokeStyle="#fff"; x.lineWidth=W*0.02; rr(x,h.x-d,h.y-d,h.w+2*d,h.h+2*d,W*0.035); x.stroke(); x.restore(); },
+    band(x,W,cy,bh){ emo(x,"⛄",W*0.11,cy,bh*0.6); emo(x,"🎄",W*0.89,cy,bh*0.6); } }
+};
+const LAY = {
+  single: { W:720, H:960, holes:[{x:50,y:50,w:620,h:740}] },
+  strip:  { W:600, H:1428, holes:[0,1,2].map(i => ({x:40, y:40+i*414, w:520, h:390})) }
+};
+function frameLayer(L, kind){
+  const {W,H,holes} = L, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"), K = FR[kind]; seed = 7;
+  K.bg(x,W,H);
+  x.globalCompositeOperation = "destination-out";
+  holes.forEach(h => { rr(x,h.x,h.y,h.w,h.h,W*0.025); x.fill(); });
+  x.globalCompositeOperation = "source-over";
+  holes.forEach(h => K.edge(x,h,W));
+  const f = holes[0], l = holes[holes.length-1], es = W*0.1; let k = 0;
+  const put = (px,py) => emo(x, K.em[k++ % K.em.length], px, py, es, (rnd()-.5)*0.8);
+  put(f.x+es*0.25, f.y+es*0.25); put(f.x+f.w-es*0.25, f.y+es*0.25);
+  for (let i=0;i<holes.length-1;i++){ const y=(holes[i].y+holes[i].h+holes[i+1].y)/2; put(holes[i].x+es*0.15,y); put(holes[i].x+holes[i].w-es*0.15,y); }
+  const bt = l.y+l.h, bh = H-bt, cy = bt+bh/2;
+  if (K.capBg){ x.fillStyle = K.capBg; rr(x,W*0.2,cy-bh*0.36,W*0.6,bh*0.72,W*0.03); x.fill(); }
+  K.band(x,W,cy,bh);
+  x.fillStyle = K.ink; x.textAlign = "center"; x.textBaseline = "middle";
+  x.font = `italic ${Math.round(W*0.06)}px Georgia, serif`; x.fillText("12 randek do świąt", W/2, cy-bh*0.13);
+  x.font = `${Math.round(W*0.029)}px system-ui, -apple-system, sans-serif`;
+  x.fillText(`${N(0)} ❤ ${N(1)} · ${new Date().toLocaleDateString("pl-PL",{day:"numeric",month:"long",year:"numeric"})}`, W/2, cy+bh*0.2);
+  return c;
+}
+function drawCover(x,src,sw,sh,dx,dy,dw,dh,mirror){
+  const r = Math.max(dw/sw, dh/sh), cw = dw/r, ch = dh/r, cx = (sw-cw)/2, cy = (sh-ch)/2;
+  x.save();
+  if (mirror){ x.translate(dx+dw,dy); x.scale(-1,1); x.drawImage(src,cx,cy,cw,ch,0,0,dw,dh); }
+  else x.drawImage(src,cx,cy,cw,ch,dx,dy,dw,dh);
+  x.restore();
+}
+const mkCanvas = (W,H) => { const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); x.fillStyle = "#2b1f1a"; x.fillRect(0,0,W,H); return c; };
+
+const FOTO = { t:"Fotobudka z piernikami", ico:"📸", tag:"zdjęcia · 20 min",
+  intro:"Wybierzcie słodką ramkę, przytulcie się do aparatu i zróbcie zdjęcie albo pasek trzech zdjęć jak w prawdziwej fotobudce. Robi się odliczanie 3, 2, 1, a potem zdjęcie zapisujecie w telefonie.",
+  run(st){
+    let kind = "pierniki", stream = null, busy = false, alive = true, n = 0;
+    const shots = [], canShare = !!navigator.canShare;
+    st.innerHTML = `<div class="pal" id="fr">${Object.entries(FR).map(([k,v]) => `<button type="button" class="lbl ${k===kind?'sel':''}" data-k="${k}">${v.label}</button>`).join("")}</div>
+      <div class="booth" id="booth"><video id="vid" playsinline muted autoplay></video><canvas id="ov" width="720" height="960"></canvas>
+        <div class="camoff" id="camoff"><button class="btn main" id="on" type="button">📷 Włącz aparat</button><span>Przednia kamera, zdjęcia zostają tylko u Was.</span></div>
+        <div class="cd" id="cd"></div><div class="flash" id="fl"></div></div>
+      <div class="gap"></div>
+      <div class="row"><button class="btn main" id="one" type="button" disabled>📸 Zdjęcie</button><button class="btn main" id="strip" type="button" disabled>🎞 Pasek 3 zdjęć</button></div>
+      <div class="msg" id="m" style="font-size:14px"></div>
+      <label class="btn wide filebtn">🖼 Albo zrób / wybierz zdjęcie z telefonu<input type="file" accept="image/*" id="file" hidden></label>
+      <div class="shots" id="out"></div>`;
+    const vid = $("#vid",st), ov = $("#ov",st), cd = $("#cd",st), fl = $("#fl",st), m = $("#m",st), one = $("#one",st), strip = $("#strip",st);
+    const drawOv = () => { const c = ov.getContext("2d"); c.clearRect(0,0,720,960); c.drawImage(frameLayer(LAY.single,kind),0,0); };
+    const setBtns = () => { one.disabled = strip.disabled = !stream || busy; };
+    $("#fr",st).onclick = e => { const b = e.target.closest("button"); if (!b) return; kind = b.dataset.k; st.querySelectorAll("#fr button").forEach(x => x.classList.toggle("sel", x===b)); drawOv(); };
+    $("#on",st).onclick = async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { m.textContent = "Tu nie da się włączyć aparatu na żywo. Użyj przycisku poniżej 👇"; return; }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user", width:{ideal:1280}, height:{ideal:1280} }, audio:false });
+        if (!alive) { stream.getTracks().forEach(t => t.stop()); return; }
+        vid.srcObject = stream; await vid.play().catch(()=>{});
+        $("#camoff",st).classList.add("hide"); m.textContent = ""; setBtns();
+      } catch(e) { m.textContent = "Nie udało się włączyć aparatu. Zezwól na kamerę albo użyj przycisku poniżej 👇"; }
+    };
+    const countdown = async () => {
+      for (let i=3;i>0;i--){ cd.textContent = i; cd.classList.remove("pop"); void cd.offsetWidth; cd.classList.add("pop"); await sleep(850); if (!alive) throw 0; }
+      cd.textContent = ""; fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
+    };
+    const renderShots = () => {
+      $("#out",st).innerHTML = shots.length ? `<h4 style="margin:22px 0 0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#b3261e">Wasze zdjęcia</h4>` +
+        shots.map((s,i) => `<figure><img src="${s.u}" alt="Zdjęcie z fotobudki"><div class="row"><a class="btn green" download="${s.name}" href="${s.u}">💾 Zapisz</a>${canShare?`<button class="btn" type="button" data-sh="${i}">📤 Wyślij</button>`:''}</div></figure>`).join("") +
+        `<p class="hint">Na iPhonie możesz też przytrzymać zdjęcie i wybrać „Dodaj do Zdjęć”.</p>` : "";
+      $("#out",st).querySelectorAll("[data-sh]").forEach(b => b.onclick = async () => {
+        const s = shots[+b.dataset.sh]; try { const bl = await (await fetch(s.u)).blob(); const file = new File([bl], s.name, {type:"image/jpeg"});
+          if (navigator.canShare({files:[file]})) await navigator.share({files:[file], title:"Fotobudka: 12 randek do świąt"}); } catch(e){} });
+    };
+    const addShot = c => { n++; shots.unshift({ u:c.toDataURL("image/jpeg",0.92), name:`fotobudka-${Date.now()}.jpg` }); renderShots(); $("#out",st).scrollIntoView({behavior:"smooth", block:"start"}); };
+    one.onclick = async () => {
+      if (busy) return; busy = true; setBtns();
+      try { await countdown(); const L = LAY.single, c = mkCanvas(L.W,L.H), x = c.getContext("2d");
+        drawCover(x,vid,vid.videoWidth,vid.videoHeight,0,0,L.W,L.H,true); x.drawImage(frameLayer(L,kind),0,0); addShot(c); } catch(e){}
+      busy = false; setBtns();
+    };
+    strip.onclick = async () => {
+      if (busy) return; busy = true; setBtns();
+      try { const L = LAY.strip, c = mkCanvas(L.W,L.H), x = c.getContext("2d");
+        for (let i=0;i<3;i++){ m.textContent = `Zdjęcie ${i+1} z 3`; await countdown(); const h = L.holes[i]; drawCover(x,vid,vid.videoWidth,vid.videoHeight,h.x,h.y,h.w,h.h,true); await sleep(500); }
+        m.textContent = ""; x.drawImage(frameLayer(L,kind),0,0); addShot(c); } catch(e){}
+      busy = false; setBtns();
+    };
+    $("#file",st).onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const img = new Image();
+      img.onload = () => { const L = LAY.single, h = L.holes[0], c = mkCanvas(L.W,L.H), x = c.getContext("2d");
+        drawCover(x,img,img.naturalWidth,img.naturalHeight,h.x,h.y,h.w,h.h,false); x.drawImage(frameLayer(L,kind),0,0); addShot(c); URL.revokeObjectURL(img.src); };
+      img.src = URL.createObjectURL(f); e.target.value = "";
+    };
+    drawOv();
+    return () => { alive = false; if (stream) stream.getTracks().forEach(t => t.stop()); };
+  }};
+
+/* ---------- seans: Kevin sam w domu ---------- */
+const KEVIN = { t:"Seans: Kevin sam w domu", ico:"🏠", tag:"film · 2 h + popcorn",
+  intro:"Klasyk, bez którego nie ma świąt. Przygotujcie seans, w trakcie grajcie w Kevin-bingo, a po filmie sprawdźcie się w quizie. Film znajdziecie w telewizji w święta albo w serwisie streamingowym.",
+  run(st){
+    S.kevin = S.kevin || { prep:[], b:[[],[]] };
+    const K = S.kevin;
+    const PREP = ["🍿 Popcorn (najlepiej z masłem)","☕ Kakao albo gorąca czekolada","🧀 Pizza z serem, jak u Kevina","🛋️ Koc i poduszki","💡 Zgaszone światło, zapalone lampki","📵 Telefony odłożone (poza tym ekranem 😉)"];
+    const BINGO = ["Ktoś krzyczy „Kevin!”","Kevin krzyczy przed lustrem","Pizza z serem","Pan Marley z łopatą","Gorąca klamka","Tarantula","Spadające żelazko","Bombki na podłodze","Smoła na schodach","Kevin na zakupach","Kevin zjeżdża na sankach po schodach","Rozmowa z Mikołajem","Scena w kościele","Zespół polkowy","Gangsterski film w telewizji","Kevin zjeżdża po linie"];
+    const LINES = [[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];
+    const QUIZ = shuffle([
+      ["Jak mają na imię włamywacze?","Harry i Marv"],
+      ["Dokąd leci rodzina Kevina?","Do Paryża"],
+      ["Jak włamywacze nazywają swoją bandę?","Mokrzy Bandyci (zostawiają odkręconą wodę)"],
+      ["Jakie zwierzę ma brat Kevina, Buzz?","Tarantulę"],
+      ["Jaką pizzę zamawia sobie Kevin?","Z serem"],
+      ["Kim okazuje się „straszny” sąsiad z łopatą?","Miłym starszym panem, który ratuje Kevina"],
+      ["W okolicach jakiego miasta mieszka rodzina?","Chicago"],
+      ["Kto podwozi mamę Kevina do domu?","Zespół polkowy"],
+      ["W którym roku film miał premierę?","W 1990"],
+      ["Kto zagrał Kevina?","Macaulay Culkin"]
+    ]);
+    const cards = [0,1].map(p => { seed = 101+p*7; const a = BINGO.map((_,i)=>i); for (let i=a.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; });
+    let tab = "prep", who = 0, qi = 0, qsc = [0,0], shown = false;
+    const tabs = () => `<div class="pal">${[["prep","🍿 Przed"],["bingo","🎯 Bingo"],["quiz","❓ Quiz"]].map(([k,l])=>`<button type="button" class="lbl ${tab===k?'sel':''}" data-t="${k}">${l}</button>`).join("")}</div>`;
+    const draw = () => {
+      let h = tabs();
+      if (tab === "prep") {
+        h += `<p style="margin:4px 0 8px">Odhaczcie, co już gotowe:</p><ul class="plans">${PREP.map((p,i)=>`<li class="${K.prep.includes(i)?'ok':''}"><input type="checkbox" data-p="${i}" ${K.prep.includes(i)?'checked':''} id="kp${i}"><label for="kp${i}" style="flex:1">${p}</label></li>`).join("")}</ul>
+          <div class="msg">${K.prep.length===PREP.length ? "Wszystko gotowe! Odpalajcie film 🎬" : `Gotowe: ${K.prep.length} z ${PREP.length}`}</div>
+          <button class="btn main wide" data-t="bingo">Film leci, gramy w bingo →</button>`;
+      } else if (tab === "bingo") {
+        const mine = K.b[who], line = LINES.filter(l => l.every(i => mine.includes(cards[who][i]))).length;
+        h += `<div class="row">${[0,1].map(p=>`<button class="btn ${who===p?'main':''}" data-w="${p}">Karta: ${esc(N(p))}</button>`).join("")}</div><div class="gap"></div>
+          <p style="margin:0 0 8px;font-size:14px;color:#7a675c">Gdy coś zobaczycie na ekranie, dotknijcie pola. Każde ma inną kartę. Kto pierwszy zrobi linię?</p>
+          <div class="bingo">${cards[who].map(i=>`<button type="button" class="${mine.includes(i)?'hit':''}" data-b="${i}">${BINGO[i]}</button>`).join("")}</div>
+          <div class="msg">${line ? `🎉 BINGO! ${esc(N(who))} ma ${line} ${line===1?"linię":line<5?"linie":"linii"}` : `Zaznaczone: ${mine.length} z 16`}</div>
+          <button class="btn wide" data-t="quiz">Po filmie: quiz →</button>`;
+      } else {
+        if (qi >= QUIZ.length) {
+          h += scoreBar(qsc) + `<div class="qcard"><p class="big">${qsc[0]===qsc[1]?"Remis! Oboje jesteście fanami Kevina 💞":"Większy fan Kevina: "+esc(N(qsc[0]>qsc[1]?0:1))+" 🏆"}</p></div><button class="btn main wide" id="qa">Jeszcze raz</button>`;
+        } else {
+          const [q,a] = QUIZ[qi];
+          h += scoreBar(qsc) + `<div class="qcard"><small>Pytanie ${qi+1} z ${QUIZ.length} · kto pierwszy powie na głos</small><p class="big">${q}</p>${shown?`<p style="font-size:18px;margin:8px 0 0"><b>${a}</b></p>`:''}</div>` +
+            (shown ? `<div class="row"><button class="btn green" data-q="0">Punkt: ${esc(N(0))}</button><button class="btn green" data-q="1">Punkt: ${esc(N(1))}</button></div><div class="gap"></div><button class="btn wide" data-q="-1">Nikt nie wiedział</button>`
+                   : `<button class="btn main wide" id="qs">Pokaż odpowiedź</button>`);
+        }
+      }
+      st.innerHTML = h;
+      st.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; draw(); });
+      st.querySelectorAll("[data-p]").forEach(c => c.onchange = () => { const i = +c.dataset.p; K.prep = c.checked ? [...new Set([...K.prep,i])] : K.prep.filter(v=>v!==i); save(); draw(); });
+      st.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { who = +b.dataset.w; draw(); });
+      st.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { const i = +b.dataset.b, m = K.b[who]; K.b[who] = m.includes(i) ? m.filter(v=>v!==i) : [...m,i]; save(); draw(); });
+      const qs = $("#qs",st); if (qs) qs.onclick = () => { shown = true; draw(); };
+      const qa = $("#qa",st); if (qa) qa.onclick = () => { qi = 0; qsc = [0,0]; shown = false; draw(); };
+      st.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { const w = +b.dataset.q; if (w>=0) qsc[w]++; qi++; shown = false; draw(); });
+    };
+    draw();
+  }};
+
+/* ---------- 12 randek ---------- */
+const DATES = [
+FOTO,
+{ t:"Jak dobrze mnie znasz?", ico:"💭", tag:"quiz · 20 min",
+  intro:"Na zmianę zgadujecie odpowiedzi drugiej osoby. Zgadujący mówi na głos, pytany ocenia, czy trafił.",
+  run(st){
+    const Q = shuffle(["Jaki jest mój ulubiony świąteczny smak?","Co najbardziej lubię w Wigilii?","Jaki prezent z dzieciństwa pamiętam najlepiej?","Który świąteczny film mogę oglądać co roku?","Czego nie znoszę jeść na święta?","Pieczenie czy sprzątanie: co wolę przed świętami?","Jaka jest najdziwniejsza tradycja w mojej rodzinie?","Śnieg w górach czy ciepły kraj na święta?","Na co wydał(a)bym 1000 zł, gdyby to musiało być na siebie?","Jaka kolęda albo świąteczna piosenka podoba mi się najbardziej?","O której wstaję w pierwszy dzień świąt?","Co mnie w święta najbardziej wzrusza?","Co bym zrobił(a), gdybym spotkał(a) Mikołaja?","Jaki jest mój świąteczny „grzech”, którego nie przyznaję?"]).slice(0,12);
+    let i = 0, sc = [0,0];
+    const draw = () => {
+      if (i >= Q.length) {
+        const w = sc[0]===sc[1] ? "Remis! Znacie się tak samo dobrze 💞" : `Wygrywa ${esc(N(sc[0]>sc[1]?0:1))}! 🏆`;
+        st.innerHTML = scoreBar(sc) + `<div class="qcard"><p class="big">${w}</p></div><button class="btn main wide" id="again">Jeszcze raz</button>`;
+        $("#again",st).onclick = () => { i=0; sc=[0,0]; draw(); }; return;
+      }
+      const g = i%2, a = 1-g;
+      st.innerHTML = scoreBar(sc,g) + `<div class="qcard"><small>Pytanie ${i+1} z ${Q.length} · zgaduje ${esc(N(g))}, odpowiada ${esc(N(a))}</small><p class="big">${Q[i]}</p></div>
+        <div class="row"><button class="btn green" id="yes">Trafione ✓</button><button class="btn" id="no">Pudło ✗</button></div>`;
+      $("#yes",st).onclick = () => { sc[g]++; i++; draw(); };
+      $("#no",st).onclick = () => { i++; draw(); };
+    };
+    draw();
+  }},
+{ t:"Świąteczne kalambury", ico:"✏️", tag:"rysowanie · 30 min",
+  intro:"Jedno losuje hasło (przytrzymaj przycisk, żeby je zobaczyć) i rysuje. Drugie zgaduje, zanim minie minuta. Potem zmiana.",
+  run(st){
+    const W = shuffle(["bałwan","renifer","choinka","opłatek","karp","Mikołaj","sanki","kominek","bombka","pierniczek","jemioła","prezent","łyżwy","dzwonek","gwiazda betlejemska","szopka","kolędnicy","śnieżka","rękawiczki","kubek kakao","jarmark","elf","komin","sopel lodu","pierogi","barszcz","czapka Mikołaja","świeca","stajenka","anioł"]);
+    let w = 0, sc = [0,0], turn = 0, timer = null, left = 0;
+    st.innerHTML = `<div id="sb"></div>
+      <div class="row"><button class="btn secret" id="peek">👁 Przytrzymaj: hasło</button><button class="btn" id="newW">Nowe hasło</button></div>
+      <div class="gap"></div><canvas id="cv" width="600" height="460"></canvas>
+      <div class="swatches" id="sw"></div>
+      <div class="row"><button class="btn main" id="go">Start: 60 s</button><button class="btn" id="clr">Wyczyść</button></div>
+      <div class="msg" id="m"></div>
+      <div class="row"><button class="btn green" id="hit">Zgadnięte!</button></div>`;
+    const cv = $("#cv",st), pad = drawPad(cv,{size:7}), m = $("#m",st), peek = $("#peek",st);
+    swatches($("#sw",st), ["#2b1f1a","#b3261e","#2f5d3a","#d9a441","#3b6fb6"], pad);
+    const sb = () => { $("#sb",st).innerHTML = scoreBar(sc,turn) + `<p style="margin:-6px 0 10px;font-size:14px;color:#7a675c">Rysuje: <b>${esc(N(turn))}</b>, zgaduje: <b>${esc(N(1-turn))}</b></p>`; };
+    const clear = () => pad.ctx.clearRect(0,0,cv.width,cv.height);
+    const show = v => { peek.textContent = v ? "🤫 " + W[w%W.length] : "👁 Przytrzymaj: hasło"; };
+    peek.addEventListener("pointerdown", () => show(true));
+    ["pointerup","pointerleave","pointercancel"].forEach(ev => peek.addEventListener(ev, () => show(false)));
+    const stopT = () => { clearInterval(timer); timer = null; };
+    const next = () => { stopT(); w++; turn = 1-turn; clear(); sb(); m.textContent = ""; };
+    $("#newW",st).onclick = () => { w++; m.textContent = "Wylosowano nowe hasło"; };
+    $("#clr",st).onclick = clear;
+    $("#go",st).onclick = () => { stopT(); left = 60; m.textContent = "⏱ 60"; timer = setInterval(() => { left--; m.textContent = "⏱ " + left; if (left<=0){ stopT(); m.textContent = "Czas minął! Hasło: " + W[w%W.length]; setTimeout(next, 2500); } }, 1000); };
+    $("#hit",st).onclick = () => { sc[1-turn]++; sc[turn]++; m.textContent = "Brawo! Punkt dla obojga 🎉"; setTimeout(next, 1200); };
+    sb();
+    return stopT;
+  }},
+{ t:"Ubierzcie choinkę", ico:"🎄", tag:"dekorowanie · 15 min",
+  intro:"Wybierzcie ozdobę i dotknijcie choinki, żeby ją powiesić. Na zmianę, aż będzie pięknie. Choinka zostaje zapisana do świąt.",
+  run(st){
+    const P = ["🔴","🟡","🔵","⭐","🎁","🕯️","❄️","🍬","🔔","🍪","🦌","🎀"];
+    let cur = P[0];
+    st.innerHTML = `<div class="pal" id="pal">${P.map((p,i)=>`<button type="button" class="${i?'':'sel'}" data-p="${p}">${p}</button>`).join("")}</div>
+      <div class="treebox" id="tb">
+        <svg viewBox="0 0 300 400" aria-hidden="true">
+          <circle cx="40" cy="40" r="2" fill="#fff" opacity=".7"/><circle cx="250" cy="70" r="2" fill="#fff" opacity=".6"/><circle cx="270" cy="20" r="1.5" fill="#fff"/><circle cx="20" cy="140" r="1.5" fill="#fff" opacity=".6"/>
+          <rect x="133" y="330" width="34" height="45" fill="#6b4226"/>
+          <polygon points="150,40 70,170 230,170" fill="#2f6b3f"/>
+          <polygon points="150,100 50,255 250,255" fill="#2a5f38"/>
+          <polygon points="150,170 30,340 270,340" fill="#245432"/>
+          <rect x="0" y="372" width="300" height="28" fill="#eef3f8"/>
+        </svg>
+      </div>
+      <div class="gap"></div>
+      <div class="row"><button class="btn" id="undo">Cofnij</button><button class="btn main" id="lit">✨ Zapal lampki</button><button class="btn" id="clrT">Od nowa</button></div>`;
+    const tb = $("#tb",st);
+    const paint = () => { tb.querySelectorAll(".orn").forEach(o=>o.remove()); S.tree.forEach(o => { const s = document.createElement("span"); s.className="orn"; s.textContent=o.e; s.style.left=o.x+"%"; s.style.top=o.y+"%"; tb.appendChild(s); }); };
+    $("#pal",st).onclick = e => { const b = e.target.closest("button"); if(!b) return; st.querySelectorAll(".pal button").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); cur = b.dataset.p; };
+    tb.onclick = e => { const r = tb.getBoundingClientRect(); S.tree.push({ x:+((e.clientX-r.left)/r.width*100).toFixed(1), y:+((e.clientY-r.top)/r.height*100).toFixed(1), e:cur }); save(); paint(); };
+    $("#undo",st).onclick = () => { S.tree.pop(); save(); paint(); };
+    $("#clrT",st).onclick = () => { if (S.tree.length && confirm("Zdjąć wszystkie ozdoby?")) { S.tree = []; save(); paint(); } };
+    $("#lit",st).onclick = e => { const on = tb.classList.toggle("lit"); e.target.textContent = on ? "🌙 Zgaś lampki" : "✨ Zapal lampki"; };
+    paint();
+  }},
+{ t:"Listy do otwarcia w Wigilię", ico:"✉️", tag:"pisanie · 30 min",
+  intro:"Każde pisze list do drugiej osoby, tak żeby ona nie widziała. Potem go pieczętujecie i otwieracie razem w Wigilię.",
+  run(st){
+    const draw = () => {
+      st.innerHTML = [0,1].map(i => {
+        const k = "l"+i, L = S.letters[k] || {text:"",sealed:false,open:false};
+        const head = `<h4>Od ${esc(N(i))} do ${esc(N(1-i))}</h4>`;
+        if (L.sealed && !L.open) return `<div class="letter">${head}<div class="env"><div class="e">💌</div><p>Zapieczętowany. Otwórzcie w Wigilię.</p><button class="btn main" data-open="${k}">Otwórz list</button></div></div>`;
+        if (L.sealed && L.open) return `<div class="letter">${head}<div class="readonly">${esc(L.text) || "<i>(pusty list)</i>"}</div></div>`;
+        return `<div class="letter">${head}<textarea data-k="${k}" placeholder="Napisz coś od serca… (${esc(N(1-i))} niech nie patrzy 🙈)">${esc(L.text)}</textarea><div class="gap"></div><button class="btn green wide" data-seal="${k}">Zapieczętuj do Wigilii</button></div>`;
+      }).join("");
+      st.querySelectorAll("textarea").forEach(t => t.oninput = () => { const k=t.dataset.k; S.letters[k] = {...(S.letters[k]||{}), text:t.value, sealed:false}; save(); });
+      st.querySelectorAll("[data-seal]").forEach(b => b.onclick = () => { const k=b.dataset.seal; const L = S.letters[k] || {text:""}; if(!L.text.trim()){ alert("Najpierw coś napisz 🙂"); return; } S.letters[k] = {...L, sealed:true, open:false}; save(); draw(); });
+      st.querySelectorAll("[data-open]").forEach(b => b.onclick = () => {
+        const now = new Date(), ok = now.getMonth()===11 && now.getDate()>=24;
+        if (!ok && !confirm("Ten list miał być otwarty w Wigilię. Na pewno otworzyć już teraz?")) return;
+        S.letters[b.dataset.open].open = true; save(); draw(); });
+    };
+    draw();
+  }},
+{ t:"Rozmowa przy świecy", ico:"🕯️", tag:"rozmowa · 45 min",
+  intro:"Zgaście światło, zostawcie tylko ekran. Losujcie pytania i odpowiadajcie oboje, bez pośpiechu.",
+  run(st){
+    const Q = shuffle(["Jakie święta z dzieciństwa wspominasz najcieplej i dlaczego?","Za co jesteś mi w tym roku najbardziej wdzięczny/wdzięczna?","Który nasz wspólny moment z tego roku chcesz zapamiętać na zawsze?","Jaką tradycję chcesz, żebyśmy mieli tylko my?","Czego się w tym roku o sobie nauczyłeś/nauczyłaś?","Co sprawia, że czujesz się przy mnie jak w domu?","Gdzie chcesz spędzić święta za pięć lat?","Jaki był najlepszy prezent, jaki dostałeś/dostałaś, który nic nie kosztował?","Czego najbardziej boisz się w przyszłym roku, a na co najbardziej czekasz?","Co chcesz, żebym częściej robił/robiła?","Jaką rzecz we mnie zauważyłeś/zauważyłaś na samym początku?","Kiedy ostatnio byłem/byłam z Ciebie naprawdę dumny/dumna? Zgadnij.","Jakie marzenie odkładasz od dawna?","Co oznaczają dla Ciebie święta, bez prezentów i jedzenia?","Jaką piosenkę puściłbyś/puściłabyś, żeby opisać nasz rok?","Co byś powiedział/powiedziała sobie sprzed roku?","Za co chcesz komuś podziękować, a jeszcze tego nie zrobiłeś/nie zrobiłaś?","Jaki zwykły dzień ze mną był najlepszy?","Co Cię ostatnio rozśmieszyło do łez?","Jakie jedno słowo opisuje nasz związek w tym roku?"]);
+    let i = 0;
+    const draw = () => { st.innerHTML = `<div class="qcard" style="background:#2b1f1a;color:#fbf5ea;padding:28px 18px"><div class="candle"></div><small style="color:#d9a441">Pytanie ${i+1} z ${Q.length}</small><p class="big">${Q[i]}</p></div><div class="row"><button class="btn" id="prev" ${i?'':'disabled'}>← Wstecz</button><button class="btn main" id="nx">${i<Q.length-1?'Następne pytanie':'Od początku'}</button></div>`;
+      $("#prev",st).onclick = () => { i--; draw(); }; $("#nx",st).onclick = () => { i = (i+1)%Q.length; draw(); }; };
+    draw();
+  }},
+{ t:"Świąteczne memory", ico:"🧠", tag:"gra · 15 min",
+  intro:"Odkrywacie po dwie karty na zmianę. Para to punkt i ruch jeszcze raz. Kto zbierze więcej par?",
+  run(st){
+    let cards, open, got, sc, turn, lock, t;
+    const start = () => { cards = shuffle(["🎄","🎅","⛄","🎁","🔔","🦌","🍪","⭐"].flatMap(x=>[x,x])); open=[]; got=new Set(); sc=[0,0]; turn=0; lock=false; draw(); };
+    const draw = () => {
+      const end = got.size === 16;
+      st.innerHTML = scoreBar(sc, end?null:turn) + `<div class="mem">${cards.map((c,i)=>`<button type="button" data-i="${i}" class="${got.has(i)?'got':open.includes(i)?'up':''}" aria-label="Karta">${c}</button>`).join("")}</div>
+        <div class="msg">${end ? (sc[0]===sc[1]?"Remis! 💞":"Wygrywa "+esc(N(sc[0]>sc[1]?0:1))+" 🏆") : "Ruch: "+esc(N(turn))}</div>${end?'<button class="btn main wide" id="again">Jeszcze raz</button>':''}`;
+      if (end) { $("#again",st).onclick = start; return; }
+      st.querySelector(".mem").onclick = e => {
+        const b = e.target.closest("button"); if(!b || lock) return; const i = +b.dataset.i;
+        if (got.has(i) || open.includes(i)) return;
+        open.push(i); draw();
+        if (open.length === 2) {
+          lock = true;
+          t = setTimeout(() => { const [a,c] = open; if (cards[a]===cards[c]) { got.add(a); got.add(c); sc[turn]++; } else turn = 1-turn; open=[]; lock=false; draw(); }, 800);
+        }
+      };
+    };
+    start();
+    return () => clearTimeout(t);
+  }},
+KEVIN,
+{ t:"Dekorowanie pierniczka", ico:"🍪", tag:"rysowanie · 20 min",
+  intro:"Ozdabiacie wspólnego pierniczka lukrem: na zmianę po jednym elemencie. Na koniec zapiszcie go na pamiątkę.",
+  run(st){
+    st.innerHTML = `<canvas id="pc" width="420" height="480" style="max-width:380px;margin:0 auto;background:#f7efe1"></canvas>
+      <div class="swatches" id="sw" style="justify-content:center"></div>
+      <div class="row"><button class="btn" id="thin">Cienko</button><button class="btn" id="thick">Grubo</button></div><div class="gap"></div>
+      <div class="row"><button class="btn green" id="sv">Zapisz pierniczka</button><button class="btn" id="nw">Nowy pierniczek</button></div>
+      <div class="msg" id="m"></div>`;
+    const cv = $("#pc",st), pad = drawPad(cv,{color:"#ffffff",size:8}), ctx = pad.ctx, m = $("#m",st);
+    swatches($("#sw",st), ["#ffffff","#e0322b","#2f9e4f","#f4c430","#7ab8f5","#ff8fc4"], pad);
+    const base = () => {
+      ctx.clearRect(0,0,420,480); ctx.fillStyle = "#b86b34"; ctx.strokeStyle = "#b86b34"; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(210,105,72,0,7); ctx.fill();
+      ctx.lineWidth = 62; ctx.beginPath(); ctx.moveTo(95,215); ctx.lineTo(325,215); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(165,330); ctx.lineTo(120,430); ctx.moveTo(255,330); ctx.lineTo(300,430); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(210,280,82,105,0,0,7); ctx.fill();
+    };
+    const load = () => { if (S.pier) { const im = new Image(); im.onload = () => { ctx.clearRect(0,0,420,480); ctx.drawImage(im,0,0); }; im.src = S.pier; } else base(); };
+    $("#thin",st).onclick = () => pad.st.size = 5; $("#thick",st).onclick = () => pad.st.size = 14;
+    $("#sv",st).onclick = () => { S.pier = cv.toDataURL("image/png"); save(); m.textContent = "Zapisano 🍪 Będzie tu czekał."; };
+    $("#nw",st).onclick = () => { if (confirm("Zacząć nowego pierniczka?")) { delete S.pier; save(); base(); m.textContent = ""; } };
+    load();
+  }},
+{ t:"Wolisz…? Wersja świąteczna", ico:"⚖️", tag:"gra · 15 min",
+  intro:"Każde wybiera w tajemnicy (zasłońcie ekran ręką albo wybierajcie po kolei). Sprawdźcie, jak bardzo się zgadzacie.",
+  run(st){
+    const Q = shuffle([["pierogi z kapustą","uszka z barszczem"],["święta w górskiej chacie","święta w ciepłym kraju"],["jeden wielki prezent","dziesięć małych"],["wstawać o 6 na prezenty","spać do południa"],["śnieg po kolana","zero śniegu, ale słońce"],["Wigilię we dwoje","Wigilię z całą rodziną"],["piec pierniczki","ubierać choinkę"],["prawdziwą choinkę","sztuczną choinkę"],["dostać sweter z reniferem","dać sweter z reniferem"],["śpiewać kolędy na głos","słuchać ich pod kocem"],["przebrać się za Mikołaja","przebrać się za elfa"],["karp","śledź"],["film świąteczny","grę planszową"],["kupować prezenty w listopadzie","w ostatni dzień"],["sylwester na mieście","sylwester w domu w piżamie"]]).slice(0,10);
+    let i = 0, pick = [null,null], agree = 0;
+    const draw = () => {
+      if (i >= Q.length) { st.innerHTML = `<div class="qcard"><p class="big">Zgadzacie się w ${agree} na ${Q.length} pytań ${agree>=7?"💚 bratnie dusze!":agree>=4?"😊 w sam raz":"😄 przeciwieństwa się przyciągają"}</p></div><button class="btn main wide" id="again">Jeszcze raz</button>`; $("#again",st).onclick = () => { i=0; agree=0; pick=[null,null]; draw(); }; return; }
+      const [a,b] = Q[i], both = pick[0]!==null && pick[1]!==null;
+      st.innerHTML = `<div class="qcard"><small>${i+1} z ${Q.length}</small><p class="big">Wolisz <b>${a}</b><br>czy <b>${b}</b>?</p></div>` +
+        [0,1].map(p => `<p style="margin:6px 0 4px">${esc(N(p))}:</p><div class="row">${[a,b].map((o,k)=>`<button class="btn ${both&&pick[p]===k?'main':''}" data-p="${p}" data-k="${k}" ${pick[p]!==null?'disabled':''}>${pick[p]!==null&&!both?'✔ wybrane':o}</button>`).join("")}</div>`).join("") +
+        (both ? `<div class="msg">${pick[0]===pick[1]?"Zgodni! 💚":"Różnica zdań 😄 Przekonajcie się nawzajem."}</div><button class="btn main wide" id="nx">Dalej</button>` : `<div class="msg"></div>`);
+      st.querySelectorAll("[data-p]").forEach(x => x.onclick = () => { pick[+x.dataset.p] = +x.dataset.k; if (pick[0]!==null && pick[1]!==null && pick[0]===pick[1]) agree++; draw(); });
+      if (both) $("#nx",st).onclick = () => { i++; pick=[null,null]; draw(); };
+    };
+    draw();
+  }},
+{ t:"Zgadnij z emoji", ico:"🎶", tag:"zagadki · 20 min",
+  intro:"Kolędy, piosenki i filmy świąteczne ukryte w emoji. Kto pierwszy zgadnie na głos, dostaje punkt.",
+  run(st){
+    const E = shuffle([["🤫🌙","Cicha noc","kolęda"],["📅📍⭐🐑","Dzisiaj w Betlejem","kolęda"],["😴👶🎵","Lulajże, Jezuniu","kolęda"],["🏃🐑🌟","Przybieżeli do Betlejem","kolęda"],["🌃🤫👂","Wśród nocnej ciszy","kolęda"],["🙏👶🔥","Bóg się rodzi","kolęda"],["🔔🔔🛷","Jingle Bells","piosenka"],["🔚🎄💔","Last Christmas","piosenka"],["❄️❄️❄️🙏","Let It Snow","piosenka"],["🎁➡️🫵","All I Want for Christmas Is You","piosenka"],["❄️⬇️❄️⬇️","Pada śnieg","piosenka"],["🦌🔴👃","Rudolf, czerwononosy renifer","piosenka"],["👦🏠🚫👨‍👩‍👧‍👦","Kevin sam w domu","film"],["💚😠🎄","Grinch","film"],["❤️🤷‍♂️🇬🇧","To właśnie miłość","film"],["🧝📏🏙️","Elf","film"],["🚂❄️🎅","Ekspres polarny","film"],["🎅👨‍👩‍👧🎄📺","Listy do M.","film"]]).slice(0,12);
+    let i = 0, sc = [0,0], shown = false;
+    const draw = () => {
+      if (i >= E.length) { st.innerHTML = scoreBar(sc) + `<div class="qcard"><p class="big">${sc[0]===sc[1]?"Remis! 💞":"Wygrywa "+esc(N(sc[0]>sc[1]?0:1))+" 🏆"}</p></div><button class="btn main wide" id="again">Jeszcze raz</button>`; $("#again",st).onclick = () => { i=0; sc=[0,0]; shown=false; draw(); }; return; }
+      const [e,a,k] = E[i];
+      st.innerHTML = scoreBar(sc) + `<div class="qcard"><small>${i+1} z ${E.length} · ${k}</small><p style="font-size:46px;margin:6px 0;letter-spacing:4px">${e}</p>${shown?`<p class="big"><b>${a}</b></p>`:''}</div>` +
+        (shown ? `<div class="row"><button class="btn green" data-w="0">Punkt: ${esc(N(0))}</button><button class="btn green" data-w="1">Punkt: ${esc(N(1))}</button></div><div class="gap"></div><button class="btn wide" data-w="-1">Nikt nie zgadł</button>`
+               : `<button class="btn main wide" id="sh">Pokaż odpowiedź</button>`);
+      if (!shown) $("#sh",st).onclick = () => { shown = true; draw(); };
+      st.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const w = +b.dataset.w; if (w>=0) sc[w]++; i++; shown=false; draw(); });
+    };
+    draw();
+  }},
+{ t:"Bitwa na śnieżki", ico:"⛄", tag:"refleks · 10 min",
+  intro:"Połóżcie telefon między sobą. Każde ma swoją połowę ekranu. Gdy pojawi się „RZUCAJ!”, dotknij szybciej niż druga osoba. Za wczesne dotknięcie daje punkt rywalowi. Gra do 5. (Na komputerze klawisze A i L.)",
+  run(st){
+    let sc = [0,0], state = "idle", t1 = null, t2 = null;
+    st.innerHTML = `<div class="arena" id="ar"><div class="side l" data-s="0"><b id="s0">0</b>${esc(N(0))}</div><div class="side r" data-s="1"><b id="s1">0</b>${esc(N(1))}</div><div class="center" id="c">Dotknij, żeby zacząć</div></div>`;
+    const ar = $("#ar",st), c = $("#c",st);
+    const upd = () => { $("#s0",st).textContent = sc[0]; $("#s1",st).textContent = sc[1]; };
+    const round = () => {
+      state = "wait"; ar.classList.remove("go"); c.innerHTML = "Uwaga…";
+      t1 = setTimeout(() => { state = "go"; ar.classList.add("go"); c.innerHTML = "<b style='font-size:34px'>RZUCAJ! ❄️</b>"; }, 1200 + Math.random()*2800);
+    };
+    const hit = s => {
+      if (state === "idle" || state === "end") { sc = [0,0]; upd(); round(); return; }
+      if (state === "pause") return;
+      clearTimeout(t1);
+      let w, txt;
+      if (state === "wait") { w = 1-s; txt = `Falstart ${esc(N(s))}! Punkt dla ${esc(N(w))}`; }
+      else { w = s; txt = `💥 Trafienie! ${esc(N(w))}`; }
+      sc[w]++; upd(); ar.classList.remove("go");
+      if (sc[w] >= 5) { state = "end"; c.innerHTML = `🏆 Wygrywa ${esc(N(w))}!<br><small style="font-size:15px">Dotknij, żeby zagrać jeszcze raz</small>`; return; }
+      state = "pause"; c.innerHTML = txt; t2 = setTimeout(round, 1400);
+    };
+    ar.addEventListener("pointerdown", e => { const sd = e.target.closest(".side"); if (sd) { e.preventDefault(); hit(+sd.dataset.s); } });
+    const key = e => { const k = e.key.toLowerCase(); if (k==="a") hit(0); else if (k==="l") hit(1); };
+    document.addEventListener("keydown", key);
+    return () => { clearTimeout(t1); clearTimeout(t2); document.removeEventListener("keydown", key); };
+  }}
+];
+
+/* ---------- kalendarz ---------- */
+const grid = $("#grid"), view = $("#view"), stage = $("#stage");
+let current = null, cleanup = null;
+
+function render(){
+  grid.innerHTML = "";
+  DATES.forEach((x,i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "door" + (S.done.includes(i) ? " done" : "");
+    b.innerHTML = `<span class="ico">${x.ico}</span><span class="num">${i+1}</span><h3>${x.t}</h3><span class="tag sans">${x.tag}</span>`;
+    b.setAttribute("aria-label", `Randka ${i+1}: ${x.t}${S.done.includes(i) ? ", zrobiona" : ""}`);
+    b.onclick = () => openDate(i);
+    grid.appendChild(b);
+  });
+  const n = S.done.length;
+  $("#ptext").textContent = n === 12 ? "Wszystkie 12 randek za Wami! Wesołych Świąt 🎄" : `${n} z 12 randek za Wami`;
+  $("#pbar").style.width = (n/12*100) + "%";
+}
+function openDate(i){
+  current = i;
+  const x = DATES[i];
+  $("#vnum").textContent = `Randka ${i+1} z 12`;
+  $("#vtitle").textContent = x.ico + " " + x.t;
+  $("#vintro").textContent = x.intro;
+  stage.innerHTML = "";
+  cleanup = x.run(stage) || null;
+  updToggle();
+  view.classList.add("open"); view.setAttribute("aria-hidden","false");
+  view.scrollTop = 0; document.body.style.overflow = "hidden";
+  history.pushState({d:i}, "");
+}
+function closeDate(fromPop){
+  if (!view.classList.contains("open")) return;
+  if (cleanup) { cleanup(); cleanup = null; }
+  view.classList.remove("open"); view.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  stage.innerHTML = "";
+  render();
+  const d = grid.children[current]; if (d) d.focus({preventScroll:false});
+  if (!fromPop && history.state && history.state.d !== undefined) history.back();
+}
+function updToggle(){
+  const t = $("#vtoggle"), d = S.done.includes(current);
+  t.textContent = d ? "✓ Randka zaliczona (cofnij)" : "Zaliczamy tę randkę ❤";
+  t.className = "btn wide " + (d ? "green" : "main");
+}
+$("#vtoggle").onclick = () => {
+  if (S.done.includes(current)) S.done = S.done.filter(v => v !== current); else S.done.push(current);
+  save(); updToggle();
+};
+$("#back").onclick = () => closeDate(false);
+window.addEventListener("popstate", () => closeDate(true));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && view.classList.contains("open") && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) closeDate(false); });
+$("#reset").onclick = () => { if (confirm("Wyczyścić wszystkie odhaczenia? (choinka i listy zostają)")) { S.done = []; save(); render(); } };
+
+["n1","n2"].forEach((id,k) => { const el = $("#"+id); el.value = S.names[k]; el.oninput = () => { S.names[k] = el.value; save(); }; });
+
+(function(){
+  const now = new Date();
+  const eve = new Date(now.getFullYear(), 11, 24);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((eve - today) / 864e5);
+  const el = $("#countdown");
+  el.textContent = days > 1 ? `Do Wigilii zostało ${days} dni` : days === 1 ? "Wigilia już jutro!" : days === 0 ? "Dziś Wigilia 🎄" : "Wesołych Świąt!";
+})();
+(function(){
+  const s = $("#snow");
+  for (let i=0;i<40;i++){
+    const f = document.createElement("i"), size = 2 + Math.random()*5;
+    f.style.left = Math.random()*100 + "%"; f.style.width = f.style.height = size + "px";
+    f.style.animationDuration = (8 + Math.random()*12) + "s"; f.style.animationDelay = (-Math.random()*20) + "s";
+    f.style.opacity = .2 + Math.random()*.5; s.appendChild(f);
+  }
+})();
+render();
+</script>
+</body>
+</html>
